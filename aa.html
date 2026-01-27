@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتێبخانەی کۆلێژی سڵاحەدین - بەشی زمان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* هەمان CSS وەک پێشتر */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #FFD700;
+            --light-color: #FFF5F5;
+            --dark-color: #2C0703;
+            --gray-color: #F8F9FA;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .welcome-text {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .admin-login-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .admin-login-btn:hover {
+            background-color: #e6c200;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Search and Genre Section */
+        .search-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            padding-right: 3rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+
+        .genre-section {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .genre-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .genre-btn:hover {
+            background-color: #a00000;
+        }
+
+        .genre-list {
+            display: none;
+            flex-direction: column;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .genre-list.active {
+            display: flex;
+        }
+
+        .genre-item {
+            padding: 0.8rem;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+            transition: var(--transition);
+        }
+
+        .genre-item:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .genre-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Books Grid */
+        .books-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .books-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .books-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .book-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .book-info {
+            padding: 1rem;
+        }
+
+        .book-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .book-details img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .book-details h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .book-details p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .borrow-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .borrow-btn:hover {
+            background-color: #a00000;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .submit-btn, .cancel-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            border: none;
+            flex: 1;
+            transition: var(--transition);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background-color: #a00000;
+        }
+
+        .cancel-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .cancel-btn:hover {
+            background-color: #5a6268;
+        }
+
+        /* Admin Panel Styles */
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .admin-action-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .admin-action-btn:hover {
+            background-color: #a00000;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .edit-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--light-color);
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .error-message {
+            color: #dc3545;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        /* Registration Section */
+        .registration-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .registration-form.active {
+            display: block;
+        }
+
+        .register-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .register-btn:hover {
+            background-color: #e6c200;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>
+                <span>بەخێربێیت بۆ کتێبخانەی کۆلێژی سڵاحەدین</span>
+                <span class="welcome-text">بەشی زمان</span>
+            </h1>
+        </div>
+        <button class="admin-login-btn" id="adminLoginBtn">
+            <i class="fas fa-sign-in-alt"></i> چوونە ژوورەوەی ئەدمین
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search and Genre Section -->
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="گەڕان بۆ کتێب...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="genre-section">
+                <button class="genre-btn" id="genreToggleBtn">
+                    <i class="fas fa-list"></i> ژانەرەکان
+                </button>
+                <div class="genre-list" id="genreList">
+                    <div class="genre-item" data-genre="all">هەموو کتێبەکان</div>
+                    <div class="genre-item" data-genre="مێژوو">مێژوو</div>
+                    <div class="genre-item" data-genre="ڕۆمان">ڕۆمان</div>
+                    <div class="genre-item" data-genre="ئاینی">ئاینی</div>
+                    <div class="genre-item" data-genre="سیاسی">سیاسی</div>
+                    <div class="genre-item" data-genre="فێرکاری زمان">فێرکاری زمان</div>
+                    <div class="genre-item" data-genre="فێرکاری تەکنەلۆژیا">فێرکاری تەکنەلۆژیا</div>
+                    <div class="genre-item" data-genre="ترسناک">ترسناک</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section class="books-section">
+            <h2 id="booksSectionTitle">هەموو کتێبەکان</h2>
+            <div class="books-grid" id="booksGrid">
+                <!-- کتێبەکان لێرە دانەدراون -->
+            </div>
+        </section>
+
+        <!-- Registration Form for Borrowing -->
+        <section class="registration-form" id="registrationForm">
+            <h2>تۆمارکردنی زانیاری بۆ داگیرکردنی کتێب</h2>
+            <form id="studentRegistrationForm">
+                <div class="form-group">
+                    <label for="regStudentName">ناوی سیانی</label>
+                    <input type="text" id="regStudentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDepartment">ناوی بەش</label>
+                    <input type="text" id="regDepartment" required>
+                </div>
+                <div class="form-group">
+                    <label for="regStage">قۆناغی خوێندن</label>
+                    <select id="regStage" required>
+                        <option value="">-- قۆناغ هەڵبژێرە --</option>
+                        <option value="یەکەم">یەکەم</option>
+                        <option value="دووەم">دووەم</option>
+                        <option value="سێیەم">سێیەم</option>
+                        <option value="چوارەم">چوارەم</option>
+                    </select>
+                </div>
+                <input type="hidden" id="regBookId">
+                <input type="hidden" id="regBookTitle">
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">تۆمارکردن و داگیرکردنی کتێب</button>
+                    <button type="button" class="cancel-btn" id="cancelRegistrationBtn">هەڵوەشاندنەوە</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Book Details Modal -->
+    <div class="modal" id="bookDetailsModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeBookModal">&times;</span>
+            <div class="book-details" id="bookDetailsContent">
+                <!-- وردەکارییەکانی کتێب لێرە دانەدراون -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeLoginModal">&times;</span>
+            <h2>چوونە ژوورەوەی ئەدمین</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">ناوی بەکارهێنەر</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">وشەی نهێنی</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <div class="error-message" id="loginError">ناوی بەکارهێنەر یان وشەی نهێنی هەڵەیە</div>
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">چوونە ژوورەوە</button>
+                    <button type="button" class="cancel-btn" id="cancelLoginBtn">هەڵوەشاندنەوە</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div class="container" id="adminPanel" style="display: none;">
+        <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">پەڕەی ئەدمین</h2>
+        
+        <div class="admin-actions">
+            <button class="admin-action-btn" id="addBookBtn">
+                <i class="fas fa-plus"></i> زیادکردنی کتێبی نوێ
+            </button>
+            <button class="admin-action-btn" id="viewRegisteredStudentsBtn">
+                <i class="fas fa-users"></i> خوێندکارە تۆمارکراوەکان
+            </button>
+            <button class="admin-action-btn" id="backToMainBtn">
+                <i class="fas fa-arrow-left"></i> گەڕانەوە بۆ پەڕەی سەرەکی
+            </button>
+        </div>
+
+        <!-- Book Management Table -->
+        <div id="bookManagementSection">
+            <h3 style="margin-bottom: 1rem;">بەڕێوەبردنی کتێبەکان</h3>
+            <div class="search-box" style="margin-bottom: 1.5rem;">
+                <input type="text" id="adminSearchInput" placeholder="گەڕان بۆ کتێب...">
+                <i class="fas fa-search"></i>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>وێنە</th>
+                        <th>ناوی کتێب</th>
+                        <th>ژانەر</th>
+                        <th>کردارەکان</th>
+                    </tr>
+                </thead>
+                <tbody id="adminBooksTable">
+                    <!-- کتێبەکان بۆ بەڕێوەبردنی ئەدمین لێرە دانەدراون -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Registered Students Section -->
+        <div id="registeredStudentsSection" style="display: none;">
+            <h3 style="margin-bottom: 1rem;">خوێندکارە تۆمارکراوەکان</h3>
+            <div class="search-box" style="margin-bottom: 1.5rem;">
+                <input type="text" id="studentSearchInput" placeholder="گەڕان بۆ خوێندکار...">
+                <i class="fas fa-search"></i>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ناوی سیانی</th>
+                        <th>ناوی بەش</th>
+                        <th>قۆناغ</th>
+                        <th>کتێبی داگیرکراو</th>
+                        <th>بەرواری تۆمارکردن</th>
+                    </tr>
+                </thead>
+                <tbody id="registeredStudentsTable">
+                    <!-- خوێندکارە تۆمارکراوەکان لێرە دانەدراون -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add/Edit Book Modal -->
+    <div class="modal" id="bookFormModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeBookFormModal">&times;</span>
+            <h2 id="bookFormTitle">زیادکردنی کتێبی نوێ</h2>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label for="bookTitle">ناوی کتێب</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookGenre">ژانەری کتێب</label>
+                    <select id="bookGenre" required>
+                        <option value="">-- ژانەر هەڵبژێرە --</option>
+                        <option value="مێژوو">مێژوو</option>
+                        <option value="ڕۆمان">ڕۆمان</option>
+                        <option value="ئاینی">ئاینی</option>
+                        <option value="سیاسی">سیاسی</option>
+                        <option value="فێرکاری زمان">فێرکاری زمان</option>
+                        <option value="فێرکاری تەکنەلۆژیا">فێرکاری تەکنەلۆژیا</option>
+                        <option value="ترسناک">ترسناک</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookSummary">کورتەی کتێب</label>
+                    <textarea id="bookSummary" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="bookImage">لینکی وێنەی کتێب</label>
+                    <input type="text" id="bookImage" placeholder="لینکی وێنە" required>
+                </div>
+                <input type="hidden" id="bookId">
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn" id="bookFormSubmitBtn">پاشەکەوت</button>
+                    <button type="button" class="cancel-btn" id="cancelBookFormBtn">هەڵوەشاندنەوە</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>کتێبخانەی کۆلێژی سڵاحەدین - بەشی زمان &copy; 2024</p>
+        <p>هەموو مافەکان پارێزراون</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDldHXuM8uPbgOT-hxRHk5e7YnSkKn0pHI",
+            authDomain: "lanuage-slahaddin.firebaseapp.com",
+            projectId: "lanuage-slahaddin",
+            storageBucket: "lanuage-slahaddin.firebasestorage.app",
+            messagingSenderId: "887991955360",
+            appId: "1:887991955360:web:e23481e92a29e91578fec5",
+            measurementId: "G-GWLZDH54WL"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+    </script>
+
+    <!-- Main JavaScript Code -->
+    <script>
+        // DOM Elements
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLoginModal = document.getElementById('adminLoginModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const cancelLoginBtn = document.getElementById('cancelLoginBtn');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const loginError = document.getElementById('loginError');
+        
+        const adminPanel = document.getElementById('adminPanel');
+        const backToMainBtn = document.getElementById('backToMainBtn');
+        
+        const genreToggleBtn = document.getElementById('genreToggleBtn');
+        const genreList = document.getElementById('genreList');
+        const searchInput = document.getElementById('searchInput');
+        
+        const booksGrid = document.getElementById('booksGrid');
+        const booksSectionTitle = document.getElementById('booksSectionTitle');
+        
+        const bookDetailsModal = document.getElementById('bookDetailsModal');
+        const closeBookModal = document.getElementById('closeBookModal');
+        
+        const registrationForm = document.getElementById('registrationForm');
+        const studentRegistrationForm = document.getElementById('studentRegistrationForm');
+        const cancelRegistrationBtn = document.getElementById('cancelRegistrationBtn');
+        
+        const bookFormModal = document.getElementById('bookFormModal');
+        const closeBookFormModal = document.getElementById('closeBookFormModal');
+        const cancelBookFormBtn = document.getElementById('cancelBookFormBtn');
+        const bookForm = document.getElementById('bookForm');
+        const bookFormTitle = document.getElementById('bookFormTitle');
+        const bookFormSubmitBtn = document.getElementById('bookFormSubmitBtn');
+        
+        const addBookBtn = document.getElementById('addBookBtn');
+        const viewRegisteredStudentsBtn = document.getElementById('viewRegisteredStudentsBtn');
+        
+        const bookManagementSection = document.getElementById('bookManagementSection');
+        const registeredStudentsSection = document.getElementById('registeredStudentsSection');
+        
+        const adminBooksTable = document.getElementById('adminBooksTable');
+        const registeredStudentsTable = document.getElementById('registeredStudentsTable');
+        const adminSearchInput = document.getElementById('adminSearchInput');
+        const studentSearchInput = document.getElementById('studentSearchInput');
+
+        // Application State
+        let currentUser = null;
+        let books = [];
+        let registeredStudents = [];
+        let currentGenre = 'all';
+        let currentSearch = '';
+        let editingBookId = null;
+
+        // Admin Credentials
+        const ADMIN_USERNAME = '1981Language2026';
+        const ADMIN_PASSWORD = 'S1981S';
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load books from Firebase
+            loadBooks();
+            
+            // Load registered students from Firebase
+            loadRegisteredStudents();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Display initial books
+            displayBooks();
+        });
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Admin login
+            adminLoginBtn.addEventListener('click', () => {
+                adminLoginModal.classList.add('active');
+            });
+            
+            closeLoginModal.addEventListener('click', () => {
+                adminLoginModal.classList.remove('active');
+                loginError.style.display = 'none';
+            });
+            
+            cancelLoginBtn.addEventListener('click', () => {
+                adminLoginModal.classList.remove('active');
+                loginError.style.display = 'none';
+            });
+            
+            adminLoginForm.addEventListener('submit', handleAdminLogin);
+            
+            // Genre toggle
+            genreToggleBtn.addEventListener('click', () => {
+                genreList.classList.toggle('active');
+            });
+            
+            // Genre selection
+            document.querySelectorAll('.genre-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    currentGenre = item.getAttribute('data-genre');
+                    booksSectionTitle.textContent = currentGenre === 'all' ? 'هەموو کتێبەکان' : `کتێبەکانی ${currentGenre}`;
+                    genreList.classList.remove('active');
+                    displayBooks();
+                });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase();
+                displayBooks();
+            });
+            
+            // Close modals
+            closeBookModal.addEventListener('click', () => {
+                bookDetailsModal.classList.remove('active');
+            });
+            
+            closeBookFormModal.addEventListener('click', () => {
+                bookFormModal.classList.remove('active');
+                resetBookForm();
+            });
+            
+            cancelRegistrationBtn.addEventListener('click', () => {
+                registrationForm.classList.remove('active');
+                studentRegistrationForm.reset();
+            });
+            
+            cancelBookFormBtn.addEventListener('click', () => {
+                bookFormModal.classList.remove('active');
+                resetBookForm();
+            });
+            
+            // Student registration form submission
+            studentRegistrationForm.addEventListener('submit', handleStudentRegistration);
+            
+            // Book form submission
+            bookForm.addEventListener('submit', handleBookFormSubmit);
+            
+            // Admin panel navigation
+            backToMainBtn.addEventListener('click', () => {
+                adminPanel.style.display = 'none';
+                document.querySelector('.container').style.display = 'block';
+            });
+            
+            addBookBtn.addEventListener('click', () => {
+                showBookForm();
+            });
+            
+            viewRegisteredStudentsBtn.addEventListener('click', () => {
+                bookManagementSection.style.display = 'none';
+                registeredStudentsSection.style.display = 'block';
+                displayRegisteredStudents();
+            });
+            
+            // Admin search
+            adminSearchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                displayAdminBooks(searchTerm);
+            });
+            
+            // Student search
+            studentSearchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                displayRegisteredStudents(searchTerm);
+            });
+        }
+
+        // Load books from Firebase - Collection: slahaddin
+        async function loadBooks() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "slahaddin"));
+                books = [];
+                querySnapshot.forEach((doc) => {
+                    books.push({ 
+                        id: doc.id, 
+                        naw: doc.data().naw,
+                        zhanar: doc.data().zhanar,
+                        kurta: doc.data().kurta,
+                        linkewena: doc.data().linkewena
+                    });
+                });
+                displayBooks();
+                displayAdminBooks();
+            } catch (error) {
+                console.error("هەڵە لە بارکردنی کتێبەکان: ", error);
+            }
+        }
+
+        // Load registered students from Firebase - Collection: language
+        async function loadRegisteredStudents() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "language"));
+                registeredStudents = [];
+                querySnapshot.forEach((doc) => {
+                    registeredStudents.push({ 
+                        id: doc.id, 
+                        naw: doc.data().naw,
+                        bash: doc.data().bash,
+                        qonagh: doc.data().qonagh,
+                        bookTitle: doc.data().bookTitle,
+                        registerDate: doc.data().registerDate
+                    });
+                });
+            } catch (error) {
+                console.error("هەڵە لە بارکردنی خوێندکارەکان: ", error);
+            }
+        }
+
+        // Display books in main page
+        function displayBooks() {
+            booksGrid.innerHTML = '';
+            
+            let filteredBooks = books;
+            
+            // Filter by genre
+            if (currentGenre !== 'all') {
+                filteredBooks = filteredBooks.filter(book => book.zhanar === currentGenre);
+            }
+            
+            // Filter by search
+            if (currentSearch) {
+                filteredBooks = filteredBooks.filter(book => 
+                    book.naw.toLowerCase().includes(currentSearch)
+                );
+            }
+            
+            // Display books
+            filteredBooks.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <img src="${book.linkewena || 'https://via.placeholder.com/300x400?text=کتێب'}" alt="${book.naw}" class="book-image">
+                    <div class="book-info">
+                        <div class="book-title">${book.naw}</div>
+                    </div>
+                `;
+                
+                bookCard.addEventListener('click', () => {
+                    showBookDetails(book);
+                });
+                
+                booksGrid.appendChild(bookCard);
+            });
+            
+            // If no books found
+            if (filteredBooks.length === 0) {
+                booksGrid.innerHTML = '<p style="text-align: center; grid-column: 1 / -1;">هیچ کتێبێک نەدۆزرایەوە</p>';
+            }
+        }
+
+        // Display books in admin panel
+        function displayAdminBooks(searchTerm = '') {
+            adminBooksTable.innerHTML = '';
+            
+            let filteredBooks = books;
+            
+            if (searchTerm) {
+                filteredBooks = filteredBooks.filter(book => 
+                    book.naw.toLowerCase().includes(searchTerm) ||
+                    book.zhanar.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredBooks.forEach(book => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><img src="${book.linkewena || 'https://via.placeholder.com/50x70?text=کتێب'}" alt="${book.naw}" style="width: 50px; height: 70px; object-fit: cover;"></td>
+                    <td>${book.naw}</td>
+                    <td>${book.zhanar}</td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="${book.id}"><i class="fas fa-edit"></i> نوێکردنەوە</button>
+                        <button class="action-btn delete-btn" data-id="${book.id}"><i class="fas fa-trash"></i> سڕینەوە</button>
+                    </td>
+                `;
+                
+                adminBooksTable.appendChild(row);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const bookId = e.target.closest('button').getAttribute('data-id');
+                    editBook(bookId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const bookId = e.target.closest('button').getAttribute('data-id');
+                    deleteBook(bookId);
+                });
+            });
+        }
+
+        // Display registered students in admin panel
+        function displayRegisteredStudents(searchTerm = '') {
+            registeredStudentsTable.innerHTML = '';
+            
+            let filteredStudents = registeredStudents;
+            
+            if (searchTerm) {
+                filteredStudents = filteredStudents.filter(student => 
+                    student.naw.toLowerCase().includes(searchTerm) ||
+                    student.bash.toLowerCase().includes(searchTerm) ||
+                    student.bookTitle?.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredStudents.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.naw}</td>
+                    <td>${student.bash}</td>
+                    <td>${student.qonagh}</td>
+                    <td>${student.bookTitle || 'هیچ کتێبێک'}</td>
+                    <td>${student.registerDate ? new Date(student.registerDate).toLocaleDateString('ku') : 'نەزانراو'}</td>
+                `;
+                
+                registeredStudentsTable.appendChild(row);
+            });
+            
+            // If no students found
+            if (filteredStudents.length === 0) {
+                registeredStudentsTable.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center;">هیچ خوێندکارێک تۆمار نەکراوە</td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Show book details modal
+        function showBookDetails(book) {
+            const bookDetailsContent = document.getElementById('bookDetailsContent');
+            bookDetailsContent.innerHTML = `
+                <img src="${book.linkewena || 'https://via.placeholder.com/300x400?text=کتێب'}" alt="${book.naw}">
+                <h2>${book.naw}</h2>
+                <p><strong>ژانەر:</strong> ${book.zhanar}</p>
+                <p><strong>کورتە:</strong> ${book.kurta || 'هیچ کورتەیەک نیە'}</p>
+                <button class="register-btn" id="registerForBookBtn" data-id="${book.id}" data-title="${book.naw}">داگیرکردنی کتێب</button>
+            `;
+            
+            bookDetailsModal.classList.add('active');
+            
+            // Add event listener to register button
+            document.getElementById('registerForBookBtn').addEventListener('click', (e) => {
+                const bookId = e.target.getAttribute('data-id');
+                const bookTitle = e.target.getAttribute('data-title');
+                bookDetailsModal.classList.remove('active');
+                showRegistrationForm(bookId, bookTitle);
+            });
+        }
+
+        // Show registration form
+        function showRegistrationForm(bookId, bookTitle) {
+            document.getElementById('regBookId').value = bookId;
+            document.getElementById('regBookTitle').value = bookTitle;
+            registrationForm.classList.add('active');
+            
+            // Scroll to registration form
+            registrationForm.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show book form for adding/editing
+        function showBookForm(book = null) {
+            if (book) {
+                bookFormTitle.textContent = 'نوێکردنەوەی کتێب';
+                document.getElementById('bookTitle').value = book.naw;
+                document.getElementById('bookGenre').value = book.zhanar;
+                document.getElementById('bookSummary').value = book.kurta || '';
+                document.getElementById('bookImage').value = book.linkewena || '';
+                document.getElementById('bookId').value = book.id;
+                editingBookId = book.id;
+            } else {
+                bookFormTitle.textContent = 'زیادکردنی کتێبی نوێ';
+                resetBookForm();
+            }
+            
+            bookFormModal.classList.add('active');
+        }
+
+        // Reset book form
+        function resetBookForm() {
+            bookForm.reset();
+            document.getElementById('bookId').value = '';
+            editingBookId = null;
+        }
+
+        // Handle admin login
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                // Successful login
+                currentUser = { username, isAdmin: true };
+                adminLoginModal.classList.remove('active');
+                loginError.style.display = 'none';
+                
+                // Show admin panel
+                adminPanel.style.display = 'block';
+                document.querySelector('.container').style.display = 'none';
+                
+                // Reset login form
+                adminLoginForm.reset();
+                
+                // Show book management section by default
+                bookManagementSection.style.display = 'block';
+                registeredStudentsSection.style.display = 'none';
+                
+                // Display admin books
+                displayAdminBooks();
+            } else {
+                // Failed login
+                loginError.style.display = 'block';
+            }
+        }
+
+        // Handle student registration for book borrowing
+        async function handleStudentRegistration(e) {
+            e.preventDefault();
+            
+            const studentName = document.getElementById('regStudentName').value;
+            const department = document.getElementById('regDepartment').value;
+            const stage = document.getElementById('regStage').value;
+            const bookId = document.getElementById('regBookId').value;
+            const bookTitle = document.getElementById('regBookTitle').value;
+            
+            try {
+                // Add student registration to Firebase - Collection: language
+                await addDoc(collection(db, "language"), {
+                    naw: studentName,
+                    bash: department,
+                    qonagh: stage,
+                    bookTitle: bookTitle,
+                    registerDate: new Date().toISOString()
+                });
+                
+                // Hide registration form and reset
+                registrationForm.classList.remove('active');
+                studentRegistrationForm.reset();
+                
+                // Reload registered students
+                loadRegisteredStudents();
+                
+                alert('سوپاس! تۆمارکردنەکەت بە سەرکەوتوویی تەواو بوو. کتێبەکە بۆتە داگیرکراو');
+            } catch (error) {
+                console.error("هەڵە لە تۆمارکردنی خوێندکار: ", error);
+                alert('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە');
+            }
+        }
+
+        // Handle book form submission (add/edit)
+        async function handleBookFormSubmit(e) {
+            e.preventDefault();
+            
+            const bookData = {
+                naw: document.getElementById('bookTitle').value,
+                zhanar: document.getElementById('bookGenre').value,
+                kurta: document.getElementById('bookSummary').value,
+                linkewena: document.getElementById('bookImage').value || 'https://via.placeholder.com/300x400?text=کتێب'
+            };
+            
+            try {
+                if (editingBookId) {
+                    // Update existing book in Collection: slahaddin
+                    const bookRef = doc(db, "slahaddin", editingBookId);
+                    await updateDoc(bookRef, bookData);
+                    
+                    // Update local books array
+                    const bookIndex = books.findIndex(book => book.id === editingBookId);
+                    if (bookIndex !== -1) {
+                        books[bookIndex] = { ...books[bookIndex], ...bookData };
+                    }
+                    
+                    alert('کتێبەکە بە سەرکەوتوویی نوێکرایەوە');
+                } else {
+                    // Add new book to Collection: slahaddin
+                    const docRef = await addDoc(collection(db, "slahaddin"), bookData);
+                    
+                    // Add to local books array
+                    books.push({ id: docRef.id, ...bookData });
+                    
+                    alert('کتێبەکە بە سەرکەوتوویی زیادکرا');
+                }
+                
+                // Close modal and reset form
+                bookFormModal.classList.remove('active');
+                resetBookForm();
+                
+                // Update displays
+                displayBooks();
+                displayAdminBooks();
+            } catch (error) {
+                console.error("هەڵە لە پاشەکەوتکردنی کتێب: ", error);
+                alert('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە');
+            }
+        }
+
+        // Edit book
+        function editBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                showBookForm(book);
+            }
+        }
+
+        // Delete book
+        async function deleteBook(bookId) {
+            if (confirm('ئایا دڵنیای کە دەتەوێت ئەم کتێبە بسڕیتەوە؟')) {
+                try {
+                    // Delete from Firebase - Collection: slahaddin
+                    await deleteDoc(doc(db, "slahaddin", bookId));
+                    
+                    // Remove from local books array
+                    books = books.filter(book => book.id !== bookId);
+                    
+                    // Update displays
+                    displayBooks();
+                    displayAdminBooks();
+                    
+                    alert('کتێبەکە بە سەرکەوتوویی سڕدرایەوە');
+                } catch (error) {
+                    console.error("هەڵە لە سڕینەوەی کتێب: ", error);
+                    alert('هەڵەیەک ڕوویدا، تکایە دووبارە هەوڵ بدەرەوە');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
